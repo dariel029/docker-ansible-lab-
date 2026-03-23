@@ -1,0 +1,11 @@
+services:
+  node1:
+    build: .
+    ports:
+      - "2222:22"
+    hostname: node1
+  node2:
+    build: .
+    ports:
+      - "2223:22"
+    hostname: node2

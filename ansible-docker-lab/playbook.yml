@@ -1,0 +1,25 @@
+---
+- name: Configurar servidor web Nginx
+  hosts: webservers
+  become: yes  # Ejecutar tareas como root (sudo)
+
+  tasks:
+    - name: Instalar Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copiar el archivo de sitio web
+      copy:
+        src: ./site/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Asegurar que Nginx esté iniciado y habilitado en el arranque
+      service:
+        name: nginx
+        state: started
+        enabled: yes
